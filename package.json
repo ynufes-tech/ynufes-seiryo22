@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@pinia/nuxt": "^0.11.3",
-    "nuxt": "^4.6.4",
+    "nuxt": "^4.7.0",
     "pinia": "^3.0.4",
     "swiper": "^12.2.0",
     "vue-gtag": "^2.1.2",
