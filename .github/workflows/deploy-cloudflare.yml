@@ -5,18 +5,31 @@ on:
     branches:
       - main
 
+concurrency:
+  group: production-release-${{ github.event.release.prerelease && 'staging' || 'production' }}
+  cancel-in-progress: false
 jobs:
+  validate-release:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/security.yml
   deploy-main:
+    needs: validate-release
     runs-on: ubuntu-latest
     permissions:
       contents: read
 
     steps:
+      - name: Reject superseded pushes
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_REF_NAME" --jq .sha)" = "$GITHUB_SHA"
       - name: Checkout
         uses: actions/checkout@v4
 
       - name: Deploy to Cloudflare (Main)
-        uses: ynufes-tech/reusable-actions/.github/actions/cf-worker-deploy@main
+        uses: ynufes-tech/reusable-actions/.github/actions/cf-worker-deploy@8cd9f1623f830ccf84137490f48d59855a9f352c # main
         with:
           node_version: "24.22.3"
           build_command: pnpm audit --prod --audit-level=low && pnpm build

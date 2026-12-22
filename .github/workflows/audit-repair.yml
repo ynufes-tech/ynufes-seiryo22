@@ -1,0 +1,10 @@
+name: Repair vulnerable dependencies
+on:
+  schedule:
+    - cron: '3 18 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  repair:
+    uses: ynufes-tech/reusable-actions/.github/workflows/audit-repair.yml@7950dce14277cbb8287eebaec251cd1fc4daf83d
