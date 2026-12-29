@@ -5,7 +5,7 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  tar@>=7 <8: 8.1.5
+  tar@>=7 <8: 8.1.6
   minimatch@>=10 <11: ^11.0.1
   yaml@>=2 <2.8.3: ^2.8.3
 
@@ -2898,8 +2898,8 @@ packages:
   tar-stream@3.2.2:
     resolution: {integrity: sha512-+8NeqHRjQWH9nYlwo2gamAMImZCVzI4UoEgDpWorBt9OEfppiZn+uSkskzQKPWIZyji/C8fpWO7u69G0DX0tbg==}
 
-  tar@8.1.5:
-    resolution: {integrity: sha512-59kJNNa8gqGzB/R+qFijxZx6HY0ItDoEutkEG9BY00b4vbJ9F3QdP4jLg9LkP6sG0fPSBL9wVSCrEhFRHEbjaA==}
+  tar@8.1.6:
+    resolution: {integrity: sha512-OVLuLW96E2xmF6Ch6ej2wp8l0weK3i/fqilEyzsk59B3lCIOEXo4UvM4nTJ/Im2n9f+7MnJTzDY3BItdNkt/+Q==}
     engines: {node: '>=22'}
 
   teex@1.0.1:
@@ -3854,7 +3854,7 @@ snapshots:
       node-fetch: 2.7.0(encoding@0.1.14)
       nopt: 8.1.0
       semver: 7.8.6
-      tar: 8.1.5
+      tar: 8.1.6
     transitivePeerDependencies:
       - encoding
       - supports-color
@@ -6589,7 +6589,7 @@ snapshots:
       - bare-buffer
       - react-native-b4a
 
-  tar@8.1.5: {}
+  tar@8.1.6: {}
 
   teex@1.0.1:
     dependencies:
